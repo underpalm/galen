@@ -18,9 +18,9 @@ const Header = () => {
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm' : 'bg-transparent'
+      isScrolled ? 'bg-white shadow-sm' : 'bg-white/80 backdrop-blur-md'
     }`}>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-5">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-1.5 group">
@@ -30,13 +30,13 @@ const Header = () => {
             <span className="text-xl font-semibold text-gray-900">Galen</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          {/* Desktop Navigation - Centered */}
+          <nav className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
             {navLinks.map(link => (
               <a 
                 key={link.id}
                 href={link.href}
-                className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                className="text-sm text-gray-600 hover:text-gray-900 transition-colors whitespace-nowrap"
               >
                 {link.name}
               </a>
@@ -49,7 +49,7 @@ const Header = () => {
               href="https://app.galenai.com/" 
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-full hover:bg-gray-50 transition-colors"
+              className="px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-full hover:bg-gray-50 hover:border-gray-300 transition-all"
             >
               Login
             </a>
