@@ -1,29 +1,28 @@
 import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink, Shield, Lock, GitMerge } from 'lucide-react';
 import { privacyFeatures } from '../data/mockData';
 
 const PrivacyIcon = ({ type }) => {
   if (type === 'hipaa') {
     return (
-      <svg viewBox="0 0 24 24" className="w-6 h-6 text-pink-500" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor" />
-        <path d="M12 6v8l4 2" strokeLinecap="round" />
-      </svg>
+      <div className="w-8 h-8 flex items-center justify-center">
+        <svg viewBox="0 0 24 24" className="w-6 h-6 text-pink-500" fill="currentColor">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
     );
   }
   if (type === 'private') {
     return (
-      <svg viewBox="0 0 24 24" className="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M7 17L17 7M7 7l10 10" strokeLinecap="round" />
-      </svg>
+      <div className="w-8 h-8 flex items-center justify-center">
+        <GitMerge className="w-6 h-6 text-amber-500" />
+      </div>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" className="w-6 h-6 text-blue-500" fill="currentColor">
-      <rect x="3" y="11" width="18" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M7 11V7a5 5 0 0110 0v4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="16" r="1" />
-    </svg>
+    <div className="w-8 h-8 flex items-center justify-center">
+      <Lock className="w-6 h-6 text-blue-500" />
+    </div>
   );
 };
 
