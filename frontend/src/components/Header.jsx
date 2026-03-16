@@ -1,85 +1,156 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { navLinks } from '../data/mockData';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+  const handleNavClick = (e, href) => {
+    setIsMenuOpen(false);
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      if (location.pathname === '/') {
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        navigate('/');
+        setTimeout(() => {
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+      }
+    }
+  };
+
+  const isActive = (href) => location.pathname === href;
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-sm' : 'bg-white/80 backdrop-blur-md'
-    }`}>
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-4">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-250"
+      style={{
+        background: isScrolled ? 'rgba(250,250,249,0.92)' : 'rgba(250,250,249,0.55)',
+        backdropFilter: 'blur(12px)',
+        borderBottom: '1px solid #E5E2DB',
+        boxShadow: isScrolled ? '0 1px 4px rgba(0,0,0,0.06)' : 'none',
+      }}
+    >
+      <div className="max-w-[1100px] mx-auto px-10 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-1.5 group">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-pink-400">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/>
-            </svg>
-            <span className="text-xl font-semibold text-gray-900">Galen</span>
-          </a>
 
-          {/* Desktop Navigation - Centered */}
+          {/* Logo */}
+          <Link to="/" onClick={() => window.scrollTo(0, 0)} style={{ textDecoration: 'none' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: '20px', color: '#0A0A0A', letterSpacing: '-0.02em' }}>
+              Obnone
+            </span>
+          </Link>
+
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map(link => (
-              <a 
-                key={link.id}
-                href={link.href}
-                className="text-sm text-gray-600 hover:text-gray-900 transition-colors whitespace-nowrap"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map(link =>
+              link.href.startsWith('#') ? (
+                <a
+                  key={link.id}
+                  href={location.pathname === '/' ? link.href : `/${link.href}`}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="whitespace-nowrap transition-colors duration-150"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 400,
+                    fontSize: '14px',
+                    color: '#4A4A4A',
+                    textDecoration: 'none',
+                  }}
+                  onMouseEnter={e => e.target.style.color = '#0A0A0A'}
+                  onMouseLeave={e => e.target.style.color = '#4A4A4A'}
+                >
+                  {link.name}
+                </a>
+              ) : (
+                <Link
+                  key={link.id}
+                  to={link.href}
+                  className="whitespace-nowrap transition-colors duration-150"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: isActive(link.href) ? 500 : 400,
+                    fontSize: '14px',
+                    color: isActive(link.href) ? '#0A0A0A' : '#4A4A4A',
+                    textDecoration: 'none',
+                  }}
+                  onMouseEnter={e => e.target.style.color = '#0A0A0A'}
+                  onMouseLeave={e => e.target.style.color = isActive(link.href) ? '#0A0A0A' : '#4A4A4A'}
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
           </nav>
 
           {/* Right Side */}
           <div className="flex items-center gap-4">
-            <a 
-              href="https://app.galenai.com/" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-full hover:bg-gray-50 hover:border-gray-300 transition-all"
+            <Link
+              to="/pre-order"
+              className="inline-flex items-center gap-1 transition-all duration-150"
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontWeight: 500,
+                fontSize: '13px',
+                color: '#FFFFFF',
+                background: '#0A0A0A',
+                borderRadius: '8px',
+                padding: '10px 20px',
+                boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+                textDecoration: 'none',
+              }}
+              onMouseEnter={e => e.currentTarget.style.background = '#1A1A1A'}
+              onMouseLeave={e => e.currentTarget.style.background = '#0A0A0A'}
             >
-              Login
-            </a>
-            
-            {/* Mobile Menu Button */}
-            <button 
-              onClick={toggleMenu}
-              className="lg:hidden p-2 text-gray-600 hover:text-gray-900"
+              Pre-Order <ArrowUpRight size={14} style={{ display: 'inline', marginLeft: '4px' }} />
+            </Link>
+
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden p-2"
+              style={{ color: '#4A4A4A' }}
               aria-label="Toggle menu"
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          isMenuOpen ? 'max-h-96 mt-4' : 'max-h-0'
-        }`}>
-          <nav className="flex flex-col gap-4 py-4 border-t border-gray-100">
-            {navLinks.map(link => (
-              <a 
-                key={link.id}
-                href={link.href}
-                className="text-gray-600 hover:text-gray-900 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
-              </a>
-            ))}
+        <div className={`lg:hidden overflow-hidden transition-all duration-300 ${isMenuOpen ? 'max-h-96 mt-4' : 'max-h-0'}`}>
+          <nav className="flex flex-col gap-4 py-4" style={{ borderTop: '1px solid #E5E2DB' }}>
+            {navLinks.map(link =>
+              link.href.startsWith('#') ? (
+                <a
+                  key={link.id}
+                  href={location.pathname === '/' ? link.href : `/${link.href}`}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: '14px', color: '#4A4A4A', textDecoration: 'none' }}
+                >
+                  {link.name}
+                </a>
+              ) : (
+                <Link
+                  key={link.id}
+                  to={link.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: '14px', color: '#4A4A4A', textDecoration: 'none' }}
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
           </nav>
         </div>
       </div>

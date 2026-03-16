@@ -10,41 +10,99 @@ const FAQSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-[#F5F9FB]">
-      <div className="max-w-[800px] mx-auto px-6 md:px-10">
+    <section id="contact" className="py-20 md:py-[72px]" style={{
+        background: `
+          radial-gradient(ellipse at 0% 0%, rgba(29,78,216,0.07) 0%, transparent 50%),
+          radial-gradient(ellipse at 100% 100%, rgba(22,101,52,0.06) 0%, transparent 50%),
+          radial-gradient(ellipse at 60% 20%, rgba(146,64,14,0.05) 0%, transparent 40%),
+          #EFEDE8
+        `
+      }}>
+      <div className="max-w-[800px] mx-auto px-10">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif text-gray-900">
+          <p
+            className="mb-4"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontWeight: 400,
+              fontSize: '13px',
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+              color: '#4A4A4A',
+            }}
+          >
+            FAQ
+          </p>
+          <h2
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 500,
+              fontSize: 'clamp(26px, 3.5vw, 36px)',
+              letterSpacing: '-0.02em',
+              color: '#0A0A0A',
+              lineHeight: 1.2,
+            }}
+          >
             Frequently asked questions
           </h2>
         </div>
 
         {/* FAQ Items */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {faqs.map((faq, index) => (
-            <div 
+            <div
               key={faq.id}
-              className="bg-white rounded-xl overflow-hidden"
+              style={{
+                background: '#FFFFFF',
+                border: '1px solid #E5E2DB',
+                borderRadius: '12px',
+                overflow: 'hidden',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.04)',
+              }}
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors"
+                className="w-full flex items-center justify-between p-6 text-left transition-colors duration-150"
+                style={{ background: openIndex === index ? '#FAFAF9' : '#FFFFFF' }}
+                onMouseEnter={e => { if (openIndex !== index) e.currentTarget.style.background = '#FAFAF9'; }}
+                onMouseLeave={e => { if (openIndex !== index) e.currentTarget.style.background = '#FFFFFF'; }}
               >
-                <span className="font-medium text-gray-900 pr-4">{faq.question}</span>
-                <ChevronDown 
-                  size={20} 
-                  className={`flex-shrink-0 text-gray-400 transition-transform duration-300 ${
-                    openIndex === index ? 'rotate-180' : ''
-                  }`}
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontWeight: 400,
+                    fontSize: '13px',
+                    letterSpacing: '0.18em',
+                    textTransform: 'uppercase',
+                    color: '#0A0A0A',
+                    paddingRight: '16px',
+                  }}
+                >
+                  {faq.question}
+                </span>
+                <ChevronDown
+                  size={18}
+                  className={`flex-shrink-0 transition-transform duration-250 ${openIndex === index ? 'rotate-180' : ''}`}
+                  style={{ color: '#8A8A8A' }}
                 />
               </button>
-              <div 
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  openIndex === index ? 'max-h-96' : 'max-h-0'
-                }`}
+              <div
+                className={`overflow-hidden transition-all duration-250 ease-in-out ${openIndex === index ? 'max-h-96' : 'max-h-0'}`}
               >
-                <div className="px-6 pb-6">
-                  <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                <div className="px-6 pb-6" style={{ borderTop: '1px solid #E5E2DB' }}>
+                  <p
+                    className="pt-4"
+                    style={{
+                      fontFamily: 'var(--font-body)',
+                      fontWeight: 300,
+                      fontSize: '14px',
+                      color: '#4A4A4A',
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {faq.answer}
+                  </p>
                 </div>
               </div>
             </div>
@@ -52,10 +110,21 @@ const FAQSection = () => {
         </div>
 
         {/* Contact Link */}
-        <div className="text-center mt-8">
-          <p className="text-gray-600">
+        <div className="text-center mt-10">
+          <p style={{ fontFamily: 'var(--font-body)', fontWeight: 300, fontSize: '14px', color: '#4A4A4A' }}>
             If you have more questions, we're here to listen and happy to guide you.{' '}
-            <a href="mailto:contact@galenai.com" className="text-[#4A9EBF] hover:underline font-medium">
+            <a
+              href="mailto:contact@galenai.com"
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontWeight: 500,
+                fontSize: '14px',
+                color: '#1D4ED8',
+                textDecoration: 'underline',
+                textDecorationColor: '#BFCFFF',
+                textUnderlineOffset: '3px',
+              }}
+            >
               Contact us →
             </a>
           </p>

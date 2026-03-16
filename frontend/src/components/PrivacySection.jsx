@@ -1,79 +1,88 @@
 import React from 'react';
-import { ArrowRight, ExternalLink, Shield, Lock, GitMerge } from 'lucide-react';
+import { ArrowRight, Lock, GitMerge } from 'lucide-react';
 import { privacyFeatures } from '../data/mockData';
 
-const PrivacyIcon = ({ type }) => {
-  if (type === 'hipaa') {
-    return (
-      <div className="w-8 h-8 flex items-center justify-center">
-        <svg viewBox="0 0 24 24" className="w-6 h-6 text-pink-500" fill="currentColor">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-        </svg>
-      </div>
-    );
-  }
-  if (type === 'private') {
-    return (
-      <div className="w-8 h-8 flex items-center justify-center">
-        <GitMerge className="w-6 h-6 text-amber-500" />
-      </div>
-    );
-  }
-  return (
-    <div className="w-8 h-8 flex items-center justify-center">
-      <Lock className="w-6 h-6 text-blue-500" />
-    </div>
-  );
+const featureStyles = [
+  { bg: '#EFF4FF', border: '#BFCFFF', iconColor: '#1D4ED8' },
+  { bg: '#FFFBEB', border: '#FDE68A', iconColor: '#92400E' },
+  { bg: '#F0FDF4', border: '#BBF7D0', iconColor: '#166534' },
+];
+
+const PrivacyIcon = ({ type, color }) => {
+  if (type === 'hipaa') return <svg viewBox="0 0 24 24" style={{ width: 22, height: 22, color }} fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>;
+  if (type === 'private') return <GitMerge style={{ width: 22, height: 22, color }} />;
+  return <Lock style={{ width: 22, height: 22, color }} />;
 };
 
 const PrivacySection = () => {
   return (
-    <section id="privacy-at-galen" className="py-20 md:py-32 bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+    <section id="privacy-at-galen" className="py-20 md:py-[72px]" style={{
+        background: `
+          radial-gradient(ellipse at 0% 0%, rgba(29,78,216,0.07) 0%, transparent 50%),
+          radial-gradient(ellipse at 100% 100%, rgba(22,101,52,0.06) 0%, transparent 50%),
+          radial-gradient(ellipse at 60% 20%, rgba(146,64,14,0.05) 0%, transparent 40%),
+          #EFEDE8
+        `
+      }}>
+      <div className="max-w-[1100px] mx-auto px-10">
+        {/* Section Label */}
+        <p
+          className="mb-12 text-center"
+          style={{
+            fontFamily: 'var(--font-mono)',
+            fontWeight: 400,
+            fontSize: '13px',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: '#4A4A4A',
+          }}
+        >
+          Privacy & Security
+        </p>
+
         {/* Main Privacy Card */}
-        <div className="bg-gradient-to-br from-rose-50 to-white rounded-3xl p-8 md:p-12 mb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-serif text-gray-900 mb-6">
-                Privacy at Galen
-              </h2>
-              <p className="text-gray-600 leading-relaxed mb-8">
-                Your health is deeply personal, and we protect it with the highest level of care. Everything you share with Galen is secured, encrypted, and used only to support your wellbeing.
-              </p>
-              <a 
-                href="#" 
-                className="inline-flex items-center gap-2 text-gray-900 font-medium hover:text-[#4A9EBF] transition-colors group"
-              >
-                View Certificates
-                <ExternalLink size={16} className="transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-            <div className="relative">
-              <img 
-                src="https://cdn.prod.website-files.com/6920f51d0fb9a70fdc4c2fa3/69235edfa49bacc9bb3959e7_34455790b6589108f2dc4022fc991a07.jpg"
-                alt="Parent and child"
-                className="rounded-2xl w-full h-auto object-cover shadow-lg"
-              />
-            </div>
-          </div>
+        <div
+          className="mb-5"
+          style={{
+            borderRadius: '20px',
+            overflow: 'hidden',
+            border: '1px solid #E5E2DB',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+            aspectRatio: '16/7',
+          }}
+        >
+          <video
+            src="/space.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
         </div>
 
         {/* Privacy Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {privacyFeatures.map((feature, index) => (
-            <div 
+            <div
               key={feature.id}
-              className={`p-6 rounded-2xl ${
-                index === 0 ? 'bg-rose-50' : index === 1 ? 'bg-amber-50' : 'bg-blue-50'
-              }`}
+              style={{
+                background: featureStyles[index].bg,
+                border: `1px solid ${featureStyles[index].border}`,
+                borderRadius: '12px',
+                padding: '24px',
+              }}
             >
               <div className="mb-4">
-                <PrivacyIcon type={feature.icon} />
+                <PrivacyIcon type={feature.icon} color={featureStyles[index].iconColor} />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+              <h3
+                className="mb-2"
+                style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '16px', color: '#0A0A0A' }}
+              >
                 {feature.title}
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p style={{ fontFamily: 'var(--font-body)', fontWeight: 300, fontSize: '14px', color: '#4A4A4A', lineHeight: 1.7 }}>
                 {feature.description}
               </p>
             </div>
@@ -83,13 +92,24 @@ const PrivacySection = () => {
         {/* CTA Button */}
         <div className="text-center mt-12">
           <a
-            href="https://app.galenai.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#4A9EBF] hover:bg-[#3d8ba8] text-white font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-[#4A9EBF]/25 group"
+            href="/pre-order"
+            className="inline-flex items-center gap-2 group transition-all duration-150"
+            style={{
+              fontFamily: 'var(--font-body)',
+              fontWeight: 500,
+              fontSize: '14px',
+              color: '#FFFFFF',
+              background: '#0A0A0A',
+              borderRadius: '8px',
+              padding: '11px 22px',
+              boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+              textDecoration: 'none',
+            }}
+            onMouseEnter={e => e.currentTarget.style.background = '#1A1A1A'}
+            onMouseLeave={e => e.currentTarget.style.background = '#0A0A0A'}
           >
-            Talk to Galen
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            Pre-Order
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </a>
         </div>
       </div>

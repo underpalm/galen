@@ -7,6 +7,32 @@ module.exports = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['"Playfair Display"', 'Georgia', 'serif'],
+  			body:    ['"Instrument Sans"', 'sans-serif'],
+  			mono:    ['Inconsolata', 'monospace'],
+  		},
+  		colors: {
+  			'l-white':       '#FFFFFF',
+  			'l-off-white':   '#FAFAF9',
+  			'l-paper':       '#F5F4F0',
+  			'l-paper-2':     '#EFEDE8',
+  			'l-border':      '#E5E2DB',
+  			'l-black':       '#0A0A0A',
+  			'l-dark':        '#1A1A1A',
+  			'l-mid':         '#4A4A4A',
+  			'l-muted':       '#8A8A8A',
+  			'l-subtle':      '#B8B8B8',
+  			'l-blue':        '#1D4ED8',
+  			'l-blue-soft':   '#EFF4FF',
+  			'l-blue-mid':    '#BFCFFF',
+  		},
+  		boxShadow: {
+  			'xs': '0 1px 2px rgba(0,0,0,0.04)',
+  			'sm-brand': '0 1px 4px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+  			'md-brand': '0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04)',
+  			'lg-brand': '0 12px 32px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04)',
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
